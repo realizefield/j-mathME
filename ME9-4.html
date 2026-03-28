@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMBA｜食塩水【応用】ME9-4／水を加える・蒸発させる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--sf:#fff;--sf2:#f0ede6;--bd:#d6d2c8;--bd2:#bcb8ae;--pink:#d93652;--teal:#0d9478;--blue:#2055b0;--amber:#a86000;--tl:#e6f5f1;--bl:#eaf0fb;--al:#fdf2dd;--pl:#fde8eb;--text:#1a1814;--text2:#58544c;--text3:#98948c;--r:12px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans JP',sans-serif;min-height:100vh;}
+.site-header{background:var(--sf);border-bottom:1px solid var(--bd);padding:.65rem 1.5rem;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Shippori Mincho',serif;font-size:1.05rem;color:var(--pink);}
+.logo-sep{color:var(--bd2);}
+.logo-sub{font-size:12px;color:var(--text2);}
+.tab-nav{background:var(--sf);border-bottom:2px solid var(--bd);position:sticky;top:46px;z-index:99;display:flex;padding:0 1rem;}
+.tab-btn{padding:.7rem 1.4rem;font-size:13px;font-weight:500;color:var(--text2);background:none;border:none;cursor:pointer;font-family:'Noto Sans JP',sans-serif;display:flex;align-items:center;gap:7px;border-bottom:3px solid transparent;margin-bottom:-2px;transition:color .15s;white-space:nowrap;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active-ex{color:var(--pink);border-bottom-color:var(--pink);}
+.tab-btn.active-pr{color:var(--blue);border-bottom-color:var(--blue);}
+.tab-btn.active-cf{color:var(--amber);border-bottom-color:var(--amber);}
+.tab-pip{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+.pip-ex{background:#fde8eb;color:var(--pink);}
+.pip-pr{background:var(--bl);color:var(--blue);}
+.pip-cf{background:var(--al);color:var(--amber);}
+.tab-done{width:16px;height:16px;border-radius:50%;background:var(--teal);color:#fff;font-size:9px;display:none;align-items:center;justify-content:center;}
+.page{display:none;animation:fadeTab .2s ease;}
+.page.active{display:block;}
+@keyframes fadeTab{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 6rem;}
+.page-hdr{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.4rem;margin-bottom:1.4rem;display:flex;align-items:center;gap:12px;}
+.page-hdr-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:700;flex-shrink:0;}
+.icon-ex{background:var(--pink);color:#fff;}.icon-pr{background:var(--blue);color:#fff;}.icon-cf{background:var(--amber);color:#fff;}
+.page-hdr-body{flex:1;}
+.page-hdr-title{font-size:15px;font-weight:700;margin-bottom:2px;}
+.page-hdr-desc{font-size:12px;color:var(--text2);}
+.prog-wrap{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:.8rem 1.2rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:12px;}
+.pb-w{flex:1;height:6px;background:var(--bd);border-radius:3px;overflow:hidden;}
+.pb{height:100%;border-radius:3px;transition:width .4s;}
+.pb-pr{background:var(--blue);}.pb-cf{background:var(--amber);}
+.pb-txt{font-size:12px;color:var(--text2);white-space:nowrap;}
+.next-page-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--r);font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .15s;margin-top:.5rem;}
+.next-page-btn.pr{border-color:var(--blue);color:var(--blue);background:var(--bl);}
+.next-page-btn.cf{border-color:var(--amber);color:var(--amber);background:var(--al);}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:1.4rem 1.5rem;margin-bottom:1rem;}
+.clabel{font-size:11px;font-weight:700;letter-spacing:.1em;margin-bottom:.85rem;display:flex;align-items:center;gap:6px;}
+.clabel::before{content:'';width:3px;height:14px;border-radius:2px;display:inline-block;}
+.clabel.ex{color:var(--pink);}.clabel.ex::before{background:var(--pink);}
+.clabel.pr{color:var(--blue);}.clabel.pr::before{background:var(--blue);}
+.clabel.cf{color:var(--amber);}.clabel.cf::before{background:var(--amber);}
+.clabel.kai{color:var(--teal);}.clabel.kai::before{background:var(--teal);}
+.q-text{font-size:15px;line-height:1.95;color:var(--text);margin-bottom:1rem;}
+.point-box{background:var(--al);border:1px solid #e0c888;border-radius:9px;padding:.8rem 1.1rem;margin-bottom:.9rem;font-size:13px;color:var(--amber);line-height:1.8;}
+.point-box strong{display:block;font-size:10px;letter-spacing:.08em;margin-bottom:3px;}
+.compare-box{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.9rem 0;}
+.compare-card{border-radius:9px;padding:.8rem 1rem;font-size:13px;line-height:1.7;}
+.compare-card.water{background:#e0f2fe;border:1px solid #7dd3fc;color:#0369a1;}
+.compare-card.evap{background:#fef3c7;border:1px solid #fde047;color:#92400e;}
+.compare-card strong{display:block;font-size:11px;font-weight:700;margin-bottom:4px;letter-spacing:.04em;}
+.salt-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:13px;}
+.salt-table th{background:#e8f4fd;color:var(--blue);font-weight:700;padding:6px 8px;border:1.5px solid #aed6f1;text-align:center;font-size:11px;}
+.salt-table td{padding:6px 8px;border:1.5px solid #aed6f1;text-align:center;background:#fff;font-size:13px;}
+.salt-table .hi{background:#fff8e1;font-weight:700;color:var(--amber);}
+.salt-table .hig{background:#e6f5f1;font-weight:700;color:var(--teal);}
+.exp-box{background:var(--sf2);border-radius:9px;padding:.9rem 1.15rem;margin-bottom:.75rem;border-left:3px solid var(--teal);animation:fadeIn .25s ease;}
+.exp-box h4{font-size:11px;color:var(--teal);font-weight:700;letter-spacing:.06em;margin-bottom:.35rem;}
+.exp-box p{font-size:14px;line-height:1.9;color:var(--text);white-space:pre-wrap;}
+.exp-box.blue{border-color:var(--blue);}.exp-box.blue h4{color:var(--blue);}
+.exp-box.amber{border-color:var(--amber);}.exp-box.amber h4{color:var(--amber);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.reveal-btn{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-top:.2rem;transition:background .15s;}
+.reveal-btn:hover{background:#0b7560;}
+.kai-card{display:none;border-top:3px solid var(--teal);}
+.connector{display:none;flex-direction:column;align-items:center;margin:-.5rem 0;position:relative;z-index:2;}
+.connector-line{width:2px;height:20px;background:var(--teal);}
+.connector-arrow{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:8px solid var(--teal);}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:1rem;}
+.ch{background:var(--sf2);border:1.5px solid var(--bd);border-radius:9px;padding:10px 8px;font-size:14px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s;font-family:'Noto Sans JP',sans-serif;width:100%;}
+.ch:hover:not(:disabled){border-color:var(--blue);background:var(--bl);}
+.ch:disabled{cursor:default;}
+.ch.ok{border-color:var(--teal);background:var(--tl);color:var(--teal);}
+.ch.ng{border-color:var(--pink);background:var(--pl);color:var(--pink);}
+.ch.selected{border-color:var(--blue);background:var(--bl);color:var(--blue);}
+.cnum{width:24px;height:24px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.ch.ok .cnum{background:var(--teal);color:#fff;}
+.ch.ng .cnum{background:var(--pink);color:#fff;}
+.timer-wrap{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.timer-ring{position:relative;width:48px;height:48px;flex-shrink:0;}
+.timer-ring svg{width:48px;height:48px;transform:rotate(-90deg);}
+circle{fill:none;stroke-width:3;stroke-linecap:round;}
+.tbg{stroke:var(--bd2);}
+.tfg{stroke:var(--teal);transition:stroke-dashoffset .9s linear;stroke-dasharray:126;stroke-dashoffset:0;}
+.tfg.warn{stroke:var(--amber);}
+.tcenter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2);font-family:'DM Mono',monospace;}
+.timer-msg{font-size:13px;color:var(--text2);line-height:1.5;}
+.timer-msg .goal{color:var(--teal);font-weight:500;}
+.hint-toggle{background:none;border:1px dashed var(--bd);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--text2);cursor:pointer;margin-bottom:.75rem;font-family:'Noto Sans JP',sans-serif;transition:all .15s;}
+.hint-toggle:hover{border-color:var(--blue);color:var(--blue);}
+.hint-box{background:var(--bl);border:1px solid #a8c0e8;border-radius:9px;padding:.75rem 1rem;margin-bottom:.85rem;font-size:13px;color:var(--blue);line-height:1.8;display:none;}
+.abc-wrap{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--bd);}
+.abc-lbl{font-size:12px;color:var(--text2);margin-bottom:.7rem;}
+.abc-row{display:flex;gap:7px;}
+.abc-btn{flex:1;padding:9px 5px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;border:2px solid;transition:all .15s;font-family:'Noto Sans JP',sans-serif;text-align:center;line-height:1.3;}
+.abc-btn span{display:block;font-size:10px;font-weight:400;margin-top:2px;opacity:.85;}
+.abc-A{border-color:var(--teal);color:var(--teal);background:var(--tl);}
+.abc-A:hover,.abc-A.on{background:var(--teal);color:#fff;}
+.abc-B{border-color:var(--blue);color:var(--blue);background:var(--bl);}
+.abc-B:hover,.abc-B.on{background:var(--blue);color:#fff;}
+.abc-C{border-color:var(--amber);color:var(--amber);background:var(--al);}
+.abc-C:hover,.abc-C.on{background:var(--amber);color:#fff;}
+.prob-n{display:inline-flex;align-items:center;gap:8px;margin-bottom:.9rem;}
+.prob-n .n{width:28px;height:28px;border-radius:6px;font-size:.85rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.n-pr{background:var(--blue);color:#fff;}
+.n-cf{background:var(--amber);color:#fff;}
+.prob-n span{font-size:12px;color:var(--text3);}
+.prob-divider{border:none;border-top:1px dashed var(--bd);margin:1.8rem 0 1.5rem;}
+.hl-x{color:var(--pink);font-weight:700;}
+.cf-judge-btn{width:100%;padding:13px;background:var(--amber);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-bottom:1rem;transition:background .15s;display:none;}
+.cf-judge-btn.active{display:block;}
+.cf-result-ok{background:var(--tl);border:2px solid var(--teal);border-radius:10px;padding:1.2rem;text-align:center;font-size:20px;font-weight:900;color:var(--teal);margin-bottom:1rem;display:none;animation:popIn .4s ease;}
+.cf-result-ng{background:var(--pl);border:2px solid var(--pink);border-radius:10px;padding:1rem;text-align:center;font-size:18px;font-weight:900;color:var(--pink);margin-bottom:1rem;display:none;animation:popIn .4s ease;}
+@keyframes popIn{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <span class="logo">GAMBA</span><span class="logo-sep">|</span>
+  <span class="logo-sub">数学 食塩水【応用】ME9-4／水を加える・蒸発させる</span>
+</header>
+<nav class="tab-nav">
+  <button class="tab-btn active-ex" id="tab-ex" onclick="switchTab('ex')"><span class="tab-pip pip-ex">例</span>例題</button>
+  <button class="tab-btn" id="tab-pr" onclick="switchTab('pr')"><span class="tab-pip pip-pr">演</span>演習問題<span class="tab-done" id="done-pr">✓</span></button>
+  <button class="tab-btn" id="tab-cf" onclick="switchTab('cf')"><span class="tab-pip pip-cf">確</span>確認問題<span class="tab-done" id="done-cf">✓</span></button>
+</nav>
+<main>
+
+<!-- ══ 例題 ══ -->
+<div class="page active" id="page-ex">
+  <div class="page-hdr">
+    <div class="page-hdr-icon icon-ex">例</div>
+    <div class="page-hdr-body">
+      <div class="page-hdr-title">例題 ─〔4〕水を加えてうすめる・〔5〕水分を蒸発させる</div>
+      <div class="page-hdr-desc">食塩水【応用】ME9-4</div>
+    </div>
+  </div>
+
+  <!-- 2パターンの比較 -->
+  <div class="card">
+    <div class="clabel ex">2つのパターンの違いを確認</div>
+    <div class="compare-box">
+      <div class="compare-card water">
+        <strong>💧〔4〕水を加えてうすめる</strong>
+        水を加える → 食塩の量は変わらない<br>
+        食塩水の量は増える<br>
+        <span style="font-size:12px;margin-top:4px;display:block;font-weight:700;">左辺の食塩 ＝ 右辺の食塩<br>（全体量に ＋x）</span>
+      </div>
+      <div class="compare-card evap">
+        <strong>🔥〔5〕水分を蒸発させる</strong>
+        水が蒸発 → 食塩の量は変わらない<br>
+        食塩水の量は減る<br>
+        <span style="font-size:12px;margin-top:4px;display:block;font-weight:700;">左辺の食塩 ＝ 右辺の食塩<br>（全体量に −x）</span>
+      </div>
+    </div>
+
+    <!-- 例題(4) 水を加える -->
+    <div class="clabel ex" style="margin-top:.8rem;">例題〔4〕 水を加えてうすめる</div>
+    <div class="q-text"><strong>5 %</strong> の濃度の食塩水が <strong>120 g</strong> ある。これに何 g の水を加えると <strong>3 %</strong> の食塩水になるか。</div>
+    <div style="background:#e0f2fe;border:1px solid #7dd3fc;border-radius:9px;padding:.75rem 1rem;margin:.5rem 0;font-size:13px;color:#0369a1;">
+      ここがポイント！水を加えても食塩の量は変わらない：<br>
+      <strong>120 × 5/100 ＝ 3/100 × (120＋x)</strong>
+    </div>
+    <div id="q0-s0" class="exp-box" style="display:none">
+      <h4>STEP 1　x をおく・方程式をつくる</h4>
+      <p>加える水を <span style="color:var(--pink);font-weight:700;">x g</span> とおく。
+食塩の量（左辺）＝ 食塩の量（右辺）：
+120 × 5/100 ＝ (120＋x) × 3/100
+両辺 × 100：
+<strong>120 × 5 ＝ 3(120＋x)</strong>
+<strong>600 ＝ 360 ＋ 3x</strong></p>
+    </div>
+    <div id="q0-s1" class="exp-box amber" style="display:none">
+      <h4>STEP 2　解く・確かめ</h4>
+      <p>3x ＝ 240 → <strong>x ＝ 80 g</strong>
+確かめ：120＋80＝200 g，食塩 6 g，6÷200×100＝3 ％ ✓</p>
+    </div>
+    <button class="reveal-btn" id="rb-q0" onclick="reveal('q0',2)">STEP 1 を見る ▼</button>
+
+    <!-- 例題(5) 蒸発 -->
+    <div class="clabel ex" style="margin-top:1.4rem;">例題〔5〕 水分を蒸発させる</div>
+    <div class="q-text"><strong>8 %</strong> 濃度の食塩水が <strong>300 g</strong> ある。この水分を蒸発させて，<strong>12 %</strong> の濃度にしたい。何 g の水を蒸発させるとよいか。</div>
+    <div style="background:#fef3c7;border:1px solid #fde047;border-radius:9px;padding:.75rem 1rem;margin:.5rem 0;font-size:13px;color:#92400e;">
+      ここがポイント！水が蒸発しても食塩の量は変わらない：<br>
+      <strong>300 × 8/100 ＝ 12/100 × (300 − x)</strong>
+    </div>
+    <div id="q0b-s0" class="exp-box" style="display:none">
+      <h4>STEP 1　x をおく・方程式をつくる</h4>
+      <p>蒸発させる水を <span style="color:var(--pink);font-weight:700;">x g</span> とおく。
+食塩の量（左辺）＝ 食塩の量（右辺）：
+300 × 8/100 ＝ (300 − x) × 12/100
+両辺 × 100：
+<strong>300 × 8 ＝ 12(300 − x)</strong>
+<strong>2400 ＝ 3600 − 12x</strong></p>
+    </div>
+    <div id="q0b-s1" class="exp-box amber" style="display:none">
+      <h4>STEP 2　解く・確かめ</h4>
+      <p>12x ＝ 1200 → <strong>x ＝ 100 g</strong>
+確かめ：300−100＝200 g，食塩 24 g，24÷200×100＝12 ％ ✓</p>
+    </div>
+    <button class="reveal-btn" id="rb-q0b" onclick="revealB()">STEP 1 を見る ▼</button>
+
+    <div id="q0-fin" style="display:none">
+      <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
+        <button class="abc-btn abc-A" id="q0-kA" onclick="setMark('q0k','A')">✅ A<span>わかった</span></button>
+        <button class="abc-btn abc-B" id="q0-kB" onclick="setMark('q0k','B')">📖 B<span>解説でわかった</span></button>
+        <button class="abc-btn abc-C" id="q0-kC" onclick="setMark('q0k','C')">❓ C<span>わからなかった</span></button>
+      </div></div>
+      <button class="next-page-btn pr" onclick="switchTab('pr')" style="margin-top:1.4rem;">演習問題へ進む →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 演習 ══ -->
+<div class="page" id="page-pr">
+  <div class="page-hdr">
+    <div class="page-hdr-icon icon-pr">演</div>
+    <div class="page-hdr-body"><div class="page-hdr-title">演習問題</div><div class="page-hdr-desc">水を加える・蒸発させるパターンを解こう。</div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="pb-w"><div class="pb pb-pr" id="pb-pr" style="width:0%"></div></div>
+    <div class="pb-txt" id="pb-pr-txt">0 / 2 完了</div>
+  </div>
+
+  <!-- 演習1：水を加える -->
+  <div class="prob-n"><span class="n n-pr">1</span><span>演習 第1問（水を加える）</span></div>
+  <div class="card" id="q1-card">
+    <div class="clabel pr">演習 第1問</div>
+    <div class="q-text"><strong>12 %</strong> 濃度の食塩水 <strong>630 g</strong> を水でうすめて <strong>7 %</strong> の濃度にしたい。水を何 g 入れればよいか。</div>
+    <div style="background:var(--sf2);border-radius:9px;padding:.7rem 1rem;margin:.5rem 0;font-size:13px;color:var(--blue);">
+      加える水を x g とする。<br>
+      630 × 12/100 ＝ (630＋x) × 7/100<br>
+      両辺 × 100：630 × 12 ＝ 7(630＋x)
+    </div>
+    <button class="hint-toggle" onclick="toggleHint('h1')">💡 ヒントを見る</button>
+    <div class="hint-box" id="h1">7560 ＝ 4410 ＋ 7x<br>7x ＝ 3150 → x ＝ 450</div>
+    <div id="t1" class="timer-wrap"><div class="timer-ring" id="ring-q1"><svg viewBox="0 0 44 44"><circle class="tbg" cx="22" cy="22" r="20"/><circle class="tfg" cx="22" cy="22" r="20"/></svg><div class="tcenter">0:00</div></div><div class="timer-msg">自力で考えましょう。<span class="goal">目標 5分以内</span></div></div>
+    <div class="choices" id="ch-q1">
+      <button class="ch" onclick="ans('q1',0,2)"><span class="cnum">1</span>350 g</button>
+      <button class="ch" onclick="ans('q1',1,2)"><span class="cnum">2</span>400 g</button>
+      <button class="ch" onclick="ans('q1',2,2)"><span class="cnum">3</span>450 g</button>
+      <button class="ch" onclick="ans('q1',3,2)"><span class="cnum">4</span>500 g</button>
+    </div>
+    <div id="q1-res" style="display:none">
+      <div class="point-box"><strong>解法のカギ</strong>7560 = 4410 ＋ 7x → 7x = 3150 → x = 450 g。</div>
+      <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
+        <button class="abc-btn abc-A" id="q1-mA" onclick="setMark('q1m','A')">✅ A<span>わかった</span></button>
+        <button class="abc-btn abc-B" id="q1-mB" onclick="setMark('q1m','B')">📖 B<span>解説でわかった</span></button>
+        <button class="abc-btn abc-C" id="q1-mC" onclick="setMark('q1m','C')">❓ C<span>わからなかった</span></button>
+      </div></div>
+    </div>
+  </div>
+  <div class="connector" id="cn-q1"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+  <div class="card kai-card" id="kai-q1">
+    <div class="clabel kai">段階解説</div>
+    <div id="q1-s0" class="exp-box" style="display:none"><h4>STEP 1　方程式をつくる（両辺×100）</h4><p>630 × 12 ＝ 7(630＋x)
+7560 ＝ 4410 ＋ 7x
+<strong>7x ＝ 3150</strong></p></div>
+    <div id="q1-s1" class="exp-box amber" style="display:none"><h4>STEP 2　解く・確かめ</h4><p><strong>x ＝ 450 g</strong>
+確かめ：1080 g，食塩 75.6 g，75.6÷1080×100＝7 ％ ✓</p></div>
+    <button class="reveal-btn" id="rb-q1" onclick="reveal('q1',2)">STEP 1 を見る ▼</button>
+    <div id="q1-fin" style="display:none"><div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
+      <button class="abc-btn abc-A" id="q1-kA" onclick="setMark('q1k','A')">✅ A<span>わかった</span></button>
+      <button class="abc-btn abc-B" id="q1-kB" onclick="setMark('q1k','B')">📖 B<span>解説でわかった</span></button>
+      <button class="abc-btn abc-C" id="q1-kC" onclick="setMark('q1k','C')">❓ C<span>わからなかった</span></button>
+    </div></div></div>
+  </div>
+
+  <hr class="prob-divider">
+
+  <!-- 演習2：蒸発 -->
+  <div class="prob-n"><span class="n n-pr">2</span><span>演習 第2問（水分を蒸発させる）</span></div>
+  <div class="card" id="q2-card">
+    <div class="clabel pr">演習 第2問</div>
+    <div class="q-text"><strong>5 %</strong> 濃度の食塩水 <strong>400 g</strong> から水を蒸発させて，<strong>8 %</strong> の食塩水を作りたい。水を何 g 蒸発させるとよいか。</div>
+    <div style="background:var(--sf2);border-radius:9px;padding:.7rem 1rem;margin:.5rem 0;font-size:13px;color:var(--blue);">
+      蒸発させる水を x g とする。<br>
+      400 × 5/100 ＝ (400 − x) × 8/100<br>
+      両辺 × 100：400 × 5 ＝ 8(400 − x)
+    </div>
+    <button class="hint-toggle" onclick="toggleHint('h2')">💡 ヒントを見る</button>
+    <div class="hint-box" id="h2">2000 ＝ 3200 − 8x<br>8x ＝ 1200 → x ＝ 150</div>
+    <div id="t2" class="timer-wrap"><div class="timer-ring" id="ring-q2"><svg viewBox="0 0 44 44"><circle class="tbg" cx="22" cy="22" r="20"/><circle class="tfg" cx="22" cy="22" r="20"/></svg><div class="tcenter">0:00</div></div><div class="timer-msg">自力で考えましょう。<span class="goal">目標 5分以内</span></div></div>
+    <div class="choices" id="ch-q2">
+      <button class="ch" onclick="ans('q2',0,2)"><span class="cnum">1</span>100 g</button>
+      <button class="ch" onclick="ans('q2',1,2)"><span class="cnum">2</span>130 g</button>
+      <button class="ch" onclick="ans('q2',2,2)"><span class="cnum">3</span>150 g</button>
+      <button class="ch" onclick="ans('q2',3,2)"><span class="cnum">4</span>180 g</button>
+    </div>
+    <div id="q2-res" style="display:none">
+      <div class="point-box"><strong>解法のカギ</strong>2000 = 3200 − 8x → 8x = 1200 → x = 150 g。「−x」と「＋x」を間違えないこと！</div>
+      <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
+        <button class="abc-btn abc-A" id="q2-mA" onclick="setMark('q2m','A')">✅ A<span>わかった</span></button>
+        <button class="abc-btn abc-B" id="q2-mB" onclick="setMark('q2m','B')">📖 B<span>解説でわかった</span></button>
+        <button class="abc-btn abc-C" id="q2-mC" onclick="setMark('q2m','C')">❓ C<span>わからなかった</span></button>
+      </div></div>
+    </div>
+  </div>
+  <div class="connector" id="cn-q2"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+  <div class="card kai-card" id="kai-q2">
+    <div class="clabel kai">段階解説</div>
+    <div id="q2-s0" class="exp-box" style="display:none"><h4>STEP 1　方程式をつくる（両辺×100）</h4><p>400 × 5 ＝ 8(400 − x)
+2000 ＝ 3200 − 8x
+<strong>8x ＝ 1200</strong></p></div>
+    <div id="q2-s1" class="exp-box amber" style="display:none"><h4>STEP 2　解く・確かめ</h4><p><strong>x ＝ 150 g</strong>
+確かめ：400−150＝250 g，食塩 20 g，20÷250×100＝8 ％ ✓</p></div>
+    <button class="reveal-btn" id="rb-q2" onclick="reveal('q2',2)">STEP 1 を見る ▼</button>
+    <div id="q2-fin" style="display:none">
+      <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
+        <button class="abc-btn abc-A" id="q2-kA" onclick="setMark('q2k','A')">✅ A<span>わかった</span></button>
+        <button class="abc-btn abc-B" id="q2-kB" onclick="setMark('q2k','B')">📖 B<span>解説でわかった</span></button>
+        <button class="abc-btn abc-C" id="q2-kC" onclick="setMark('q2k','C')">❓ C<span>わからなかった</span></button>
+      </div></div>
+      <button class="next-page-btn cf" onclick="switchTab('cf')" style="margin-top:1.4rem;">確認問題へ進む →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 確認問題 ══ -->
+<div class="page" id="page-cf">
+  <div class="page-hdr">
+    <div class="page-hdr-icon icon-cf">確</div>
+    <div class="page-hdr-body"><div class="page-hdr-title">確認問題</div><div class="page-hdr-desc">どちらのパターンか見極めて解こう！</div></div>
+  </div>
+  <div class="prog-wrap"><div class="pb-w"><div class="pb pb-cf" id="pb-cf" style="width:0%"></div></div><div class="pb-txt" id="pb-cf-txt">0 / 1 完了</div></div>
+  <div class="prob-n"><span class="n n-cf">確</span><span>確認問題</span></div>
+  <div class="card" id="q3-card">
+    <div class="clabel cf">確認問題</div>
+    <div class="q-text"><strong>8 %</strong> 濃度の食塩水 <strong>200 g</strong> の水分を蒸発させ，<strong>10 %</strong> 濃度にしたい。何 g 水を蒸発させればよいか。</div>
+    <div style="background:var(--sf2);border-radius:9px;padding:.7rem 1rem;margin:.5rem 0;font-size:13px;color:var(--blue);">
+      蒸発させる水を x g とする。<br>
+      食塩の量は変わらない → 200 × 8/100 ＝ (200 − x) × 10/100
+    </div>
+    <button class="hint-toggle" onclick="toggleHint('h3')">💡 ヒントを見る</button>
+    <div class="hint-box" id="h3">両辺×100：200×8 ＝ (200−x)×10<br>1600 ＝ 2000 − 10x<br>10x ＝ 400 → x ＝ 40</div>
+    <div id="t3" class="timer-wrap"><div class="timer-ring" id="ring-q3"><svg viewBox="0 0 44 44"><circle class="tbg" cx="22" cy="22" r="20"/><circle class="tfg" cx="22" cy="22" r="20"/></svg><div class="tcenter">0:00</div></div><div class="timer-msg">自力で考えましょう。<span class="goal">目標 5分以内</span></div></div>
+    <div class="cf-result-ok" id="cf-result-ok">🎉 合格！素晴らしい！</div>
+    <div class="cf-result-ng" id="cf-result-ng">😅 おしい！もう一度挑戦！</div>
+    <div class="choices" id="ch-q3">
+      <button class="ch cf-choice" data-correct="false" onclick="cfSelect(this)"><span class="cnum">1</span>20 g</button>
+      <button class="ch cf-choice" data-correct="false" onclick="cfSelect(this)"><span class="cnum">2</span>30 g</button>
+      <button class="ch cf-choice" data-correct="true"  onclick="cfSelect(this)"><span class="cnum">3</span>40 g</button>
+      <button class="ch cf-choice" data-correct="false" onclick="cfSelect(this)"><span class="cnum">4</span>50 g</button>
+    </div>
+    <button class="cf-judge-btn" id="cf-judge-btn" data-qid="q3" onclick="cfJudge()">答えを確認する ✓</button>
+    <div id="q3-res" style="display:none">
+      <div class="point-box"><strong>解法のカギ</strong>1600 = 2000 − 10x → 10x = 400 → x = 40 g。お疲れ様！ME9シリーズ4つのパターンすべて制覇！</div>
+      <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
+        <button class="abc-btn abc-A" id="q3-mA" onclick="setMark('q3m','A')">✅ A<span>わかった</span></button>
+        <button class="abc-btn abc-B" id="q3-mB" onclick="setMark('q3m','B')">📖 B<span>解説でわかった</span></button>
+        <button class="abc-btn abc-C" id="q3-mC" onclick="setMark('q3m','C')">❓ C<span>わからなかった</span></button>
+      </div></div>
+    </div>
+  </div>
+  <div class="connector" id="cn-q3"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+  <div class="card kai-card" id="kai-q3">
+    <div class="clabel kai">段階解説</div>
+    <div id="q3-s0" class="exp-box" style="display:none"><h4>STEP 1　方程式をつくる（両辺×100）</h4><p>200 × 8 ＝ (200 − x) × 10
+1600 ＝ 2000 − 10x
+<strong>10x ＝ 400</strong></p></div>
+    <div id="q3-s1" class="exp-box amber" style="display:none"><h4>STEP 2　解く・確かめ</h4><p><strong>x ＝ 40 g</strong>
+確かめ：200−40＝160 g，食塩 16 g，16÷160×100＝10 ％ ✓</p></div>
+    <button class="reveal-btn" id="rb-q3" onclick="reveal('q3',2)">STEP 1 を見る ▼</button>
+    <div id="q3-fin" style="display:none"><div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
+      <button class="abc-btn abc-A" id="q3-kA" onclick="setMark('q3k','A')">✅ A<span>わかった</span></button>
+      <button class="abc-btn abc-B" id="q3-kB" onclick="setMark('q3k','B')">📖 B<span>解説でわかった</span></button>
+      <button class="abc-btn abc-C" id="q3-kC" onclick="setMark('q3k','C')">❓ C<span>わからなかった</span></button>
+    </div></div></div>
+  </div>
+</div>
+
+</main>
+<script>
+const TMAX=300;const answered={};const stepRev={q0:0,q0b:0,q1:0,q2:0,q3:0};const timers={};let pracDone=0;
+function switchTab(tab){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));['ex','pr','cf'].forEach(t=>{document.getElementById('tab-'+t).className='tab-btn';});document.getElementById('page-'+tab).classList.add('active');document.getElementById('tab-'+tab).classList.add('active-'+tab);window.scrollTo({top:0,behavior:'smooth'});if(tab==='pr'&&!answered.q1)startTimer('q1');if(tab==='cf'&&!answered.q3)startTimer('q3');}
+function startTimer(qid){if(timers[qid]||answered[qid])return;const start=Date.now();const n=qid.slice(1);tick(0);timers[qid]=setInterval(()=>tick(Math.floor((Date.now()-start)/1000)),1000);function tick(sec){const ring=document.getElementById('ring-'+qid);if(!ring)return;const fg=ring.querySelector('.tfg');const txt=ring.querySelector('.tcenter');const tw=document.getElementById('t'+n);const msg=tw?tw.querySelector('.timer-msg'):null;const pct=Math.min(sec/TMAX,1);fg.style.strokeDashoffset=126*pct;fg.className='tfg'+(pct>.8?' warn':'');const m=Math.floor(sec/60),s=sec%60;txt.textContent=`${m}:${String(s).padStart(2,'0')}`;if(msg){if(sec<60)msg.innerHTML='自力で考えましょう。<span class="goal">目標内</span>';else if(sec<300)msg.innerHTML='じっくり考えています…<span class="goal">まだ大丈夫！</span>';else msg.innerHTML='解説を見て確認しましょう。';}}}
+function stopTimer(qid){clearInterval(timers[qid]);timers[qid]=null;}
+function ans(qid,idx,correct){if(answered[qid])return;answered[qid]=true;stopTimer(qid);const n=qid.slice(1);const tw=document.getElementById('t'+n);if(tw)tw.style.display='none';document.querySelectorAll('#ch-'+qid+' .ch').forEach((b,i)=>{b.disabled=true;if(i===correct){b.className='ch ok';b.querySelector('.cnum').style.cssText='background:var(--teal);color:#fff';}else if(i===idx&&i!==correct){b.className='ch ng';b.querySelector('.cnum').style.cssText='background:var(--pink);color:#fff';}});document.getElementById(qid+'-res').style.display='block';const cn=document.getElementById('cn-'+qid);if(cn)cn.style.display='flex';const kc=document.getElementById('kai-'+qid);if(kc){kc.style.display='block';setTimeout(()=>kc.scrollIntoView({behavior:'smooth',block:'start'}),100);}if(qid==='q1'||qid==='q2'){pracDone++;document.getElementById('pb-pr').style.width=(pracDone/2*100)+'%';document.getElementById('pb-pr-txt').textContent=pracDone+' / 2 完了';if(pracDone===2)document.getElementById('done-pr').style.display='flex';if(qid==='q1'&&!answered.q2)setTimeout(()=>startTimer('q2'),300);}}
+function reveal(qid,total){const r=stepRev[qid];const el=document.getElementById(qid+'-s'+r);if(el){el.style.display='block';stepRev[qid]++;setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60);}const btn=document.getElementById('rb-'+qid);if(stepRev[qid]>=total){btn.style.display='none';const fin=document.getElementById(qid+'-fin');if(fin){fin.style.display='block';setTimeout(()=>fin.scrollIntoView({behavior:'smooth',block:'nearest'}),60);}}else{btn.textContent='STEP '+stepRev[qid]+' を見る ▼';}}
+function revealB(){const r=stepRev['q0b'];const el=document.getElementById('q0b-s'+r);if(el){el.style.display='block';stepRev['q0b']++;setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'nearest'}),60);}document.getElementById('rb-q0b').style.display='none';document.getElementById('q0-fin').style.display='block';setTimeout(()=>document.getElementById('q0-fin').scrollIntoView({behavior:'smooth',block:'nearest'}),60);}
+function toggleHint(id){const b=document.getElementById(id);b.style.display=b.style.display==='block'?'none':'block';}
+function setMark(prefix,m){const base=prefix.slice(0,2);const kind=prefix.slice(2);['A','B','C'].forEach(x=>{const el=document.getElementById(base+'-'+kind+x);if(el)el.classList.toggle('on',x===m);});}
+var cfSelected=null,cfAnswered=false,cfCanvas=null,cfCtx=null,cfPts=[],cfRunning=false;
+function cfSelect(btn){if(cfAnswered)return;document.querySelectorAll('.cf-choice').forEach(function(b){b.classList.remove('selected');});btn.classList.add('selected');cfSelected=btn;document.getElementById('cf-judge-btn').classList.add('active');}
+function cfJudge(){if(!cfSelected||cfAnswered)return;cfAnswered=true;var isOk=cfSelected.getAttribute('data-correct')==='true';document.querySelectorAll('.cf-choice').forEach(function(b){b.disabled=true;if(b.getAttribute('data-correct')==='true'){b.className='ch ok cf-choice';b.querySelector('.cnum').style.cssText='background:var(--teal);color:#fff';}else if(b===cfSelected&&!isOk){b.className='ch ng cf-choice';b.querySelector('.cnum').style.cssText='background:var(--pink);color:#fff';}});document.getElementById('cf-judge-btn').style.display='none';if(isOk){document.getElementById('cf-result-ok').style.display='block';startCfConfetti();var qid=document.getElementById('cf-judge-btn').getAttribute('data-qid');if(qid){setTimeout(function(){document.getElementById(qid+'-res').style.display='block';var cn=document.getElementById('cn-'+qid);if(cn)cn.style.display='flex';var kc=document.getElementById('kai-'+qid);if(kc)kc.style.display='block';document.getElementById('pb-cf').style.width='100%';document.getElementById('pb-cf-txt').textContent='1 / 1 完了';document.getElementById('done-cf').style.display='flex';},800);}}else{document.getElementById('cf-result-ng').style.display='block';setTimeout(function(){document.getElementById('cf-result-ng').style.display='none';cfAnswered=false;cfSelected=null;document.querySelectorAll('.cf-choice').forEach(function(b){b.disabled=false;b.classList.remove('selected','ok','ng');b.querySelector('.cnum').style.cssText='';});document.getElementById('cf-judge-btn').classList.remove('active');document.getElementById('cf-judge-btn').style.display='';},2000);}}
+function startCfConfetti(){cfCanvas=document.getElementById('confetti-canvas');if(!cfCanvas){cfCanvas=document.createElement('canvas');cfCanvas.id='confetti-canvas';cfCanvas.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';document.body.appendChild(cfCanvas);}cfCtx=cfCanvas.getContext('2d');cfCanvas.width=window.innerWidth;cfCanvas.height=window.innerHeight;cfPts=[];for(var i=0;i<200;i++)cfPts.push({x:Math.random()*cfCanvas.width,y:Math.random()*cfCanvas.height-cfCanvas.height,s:Math.random()*10+4,c:'hsl('+Math.floor(Math.random()*360)+',80%,60%)',sp:Math.random()*4+2,r:Math.random()*Math.PI*2,rv:(Math.random()-.5)*.2});cfRunning=true;cfUpdate();setTimeout(function(){cfRunning=false;if(cfCtx)cfCtx.clearRect(0,0,cfCanvas.width,cfCanvas.height);},4000);}
+function cfUpdate(){if(!cfRunning)return;cfCtx.clearRect(0,0,cfCanvas.width,cfCanvas.height);cfPts.forEach(function(p){p.y+=p.sp;p.r+=p.rv;cfCtx.save();cfCtx.translate(p.x,p.y);cfCtx.rotate(p.r);cfCtx.fillStyle=p.c;cfCtx.fillRect(-p.s/2,-p.s/2,p.s,p.s);cfCtx.restore();if(p.y>cfCanvas.height)p.y=-20;});requestAnimationFrame(cfUpdate);}
+startTimer('q0');
+</script>
+</body>
+</html>
