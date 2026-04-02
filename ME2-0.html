@@ -77,6 +77,29 @@ input[type="text"].ans-input.ng{border-color:var(--pink);background:#fde8eb;colo
 .section-divider{border:none;border-top:2px dashed var(--bd);margin:1.8rem 0;}
 .next-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:var(--bl);border:1.5px solid var(--blue);border-radius:var(--r);font-size:14px;font-weight:700;color:var(--blue);cursor:pointer;font-family:'Noto Sans JP',sans-serif;transition:all .15s;text-decoration:none;margin-top:1rem;}
 .next-link:hover{background:#c5d8f5;}
+
+/* ── フィードバックバナー ── */
+.fb-ok{display:none;align-items:center;gap:12px;background:#e6faf3;border:2px solid #0d9478;border-radius:12px;padding:12px 16px;margin:8px 0 4px;animation:fbPop .3s ease;}
+.fb-ng{display:none;align-items:center;gap:12px;background:#fde8eb;border:2px solid #d93652;border-radius:12px;padding:12px 16px;margin:8px 0 4px;animation:fbPop .3s ease;}
+@keyframes fbPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+/* ── リセットボタン ── */
+.reset-btn{background:none;border:1.5px solid #d93652;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;color:#d93652;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-left:auto;flex-shrink:0;transition:all .15s;white-space:nowrap;}
+.reset-btn:hover{background:#d93652;color:#fff;}
+.fb-icon{font-size:1.7rem;flex-shrink:0;}
+.fb-text{font-size:13px;font-weight:700;line-height:1.5;}
+.fb-ok .fb-text{color:#0d9478;}
+.fb-ng .fb-text{color:#d93652;}
+.fb-sub{font-size:11px;font-weight:400;display:block;margin-top:1px;opacity:.8;}
+/* ── 単元ナビ ── */
+.unit-nav{display:none;flex-direction:column;gap:10px;margin:1.8rem 0 0;padding-top:1.4rem;border-top:2px dashed #d6d2c8;}
+.unit-nav-row{display:flex;gap:8px;flex-wrap:wrap;}
+.unav-btn{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;border:2px solid;font-family:'Noto Sans JP',sans-serif;transition:all .15s;text-align:center;}
+.unav-index{background:#fff;border-color:#d6d2c8;color:#58544c;}
+.unav-index:hover{border-color:#2055b0;color:#2055b0;background:#eaf0fb;}
+.unav-prev{background:#f0ede6;border-color:#bcb8ae;color:#58544c;}
+.unav-prev:hover{border-color:#0d9478;color:#0d9478;}
+.unav-next{background:#2055b0;border-color:#2055b0;color:#fff;}
+.unav-next:hover{background:#153a80;}
 </style>
 </head>
 <body>
@@ -341,6 +364,13 @@ input[type="text"].ans-input.ng{border-color:var(--pink);background:#fde8eb;colo
 
 <a href="ME2-1.html" class="next-link">次へ：速さ① 往復の問題 →</a>
 
+
+  <div class="unit-nav-row"><a href="ME2.html" class="unav-btn unav-prev">← 個数と代金②</a><a href="ME2-1.html" class="unav-btn unav-next">次へ：往復の問題 →</a></div>
+</div>
+<div class="unit-nav" id="unit-nav" style="display:flex;">
+<div class="unit-nav-row"><a href="index_ME.html" class="unav-btn unav-index">📋 単元表に戻る</a></div>
+<div class="unit-nav-row"><a href="ME2.html" class="unav-btn unav-prev">← 個数と代金②</a><a href="ME2-1.html" class="unav-btn unav-next">速さ① 往復の問題 →</a></div>
+</div>
 </main>
 
 <script>
@@ -406,6 +436,68 @@ function checkConv(){
     r.textContent='❌ 答え：4/3　6/5　11/3　9/4 （分に直してから60で割ろう）';
   }
 }
+
+
+function resetQ(qid){
+  // 状態リセット
+  delete answered[qid];
+  stopTimer(qid);
+  delete timers[qid];
+  // プログレス減算（演習）
+  var n=parseInt(qid.slice(1));
+  if(qid==='q1'||qid==='q2'){if(pracDone>0)pracDone--;document.getElementById('pb-pr').style.width=(pracDone/2*100)+'%';document.getElementById('pb-pr-txt').textContent=pracDone+' / 2 完了';document.getElementById('done-pr').style.display='none';}
+  if(qid==='q3'&&document.getElementById('pb-cf')){cfDone=0;document.getElementById('pb-cf').style.width='0%';document.getElementById('pb-cf-txt').textContent='0 / 1 完了';document.getElementById('done-cf').style.display='none';}
+  // バナー・解説を隠す
+  var fbOk=document.getElementById('fb-ok-'+qid);if(fbOk)fbOk.style.display='none';
+  var fbNg=document.getElementById('fb-ng-'+qid);if(fbNg)fbNg.style.display='none';
+  var res=document.getElementById(qid+'-res');if(res)res.style.display='none';
+  var cn=document.getElementById('cn-'+qid);if(cn)cn.style.display='none';
+  var kc=document.getElementById('kai-'+qid);if(kc)kc.style.display='none';
+  // タイマー表示を戻す
+  var tw=document.getElementById('t'+n);if(tw)tw.style.display='flex';
+  // 選択肢を全部リセット
+  document.querySelectorAll('#ch-'+qid+' .ch').forEach(function(b){
+    b.disabled=false;
+    b.className='ch';
+    var cn2=b.querySelector('.cnum');if(cn2)cn2.style.cssText='';
+  });
+  // STEPリセット
+  var steps=document.querySelectorAll('[id^="'+qid+'-s"]');steps.forEach(function(el){el.style.display='none';});
+  stepRev[qid]=0;
+  var rb=document.getElementById('rb-'+qid);if(rb){rb.style.display='';rb.textContent='STEP 1 を見る ▼';}
+  var fin=document.getElementById(qid+'-fin');if(fin)fin.style.display='none';
+  // タイマー再スタート
+  startTimer(qid);
+}
+function _launchConfetti(){
+  var cv=document.getElementById('_gamba_cf');
+  if(!cv){
+    cv=document.createElement('canvas');cv.id='_gamba_cf';
+    cv.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+    document.body.appendChild(cv);
+  }
+  var ctx=cv.getContext('2d');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  var pts=[],run=true;
+  for(var i=0;i<200;i++) pts.push({
+    x:Math.random()*cv.width, y:-Math.random()*cv.height*0.5,
+    s:Math.random()*8+4, c:'hsl('+Math.floor(Math.random()*360)+',80%,60%)',
+    sp:Math.random()*4+2, r:Math.random()*Math.PI*2, rv:(Math.random()-.5)*.15
+  });
+  (function step(){
+    if(!run)return;
+    requestAnimationFrame(step);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(function(p){
+      p.y+=p.sp; p.r+=p.rv;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+      ctx.restore();
+    });
+  })();
+  setTimeout(function(){run=false;ctx.clearRect(0,0,cv.width,cv.height);},3500);
+}
+
 </script>
 </body>
 </html>

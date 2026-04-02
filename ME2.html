@@ -119,6 +119,29 @@ circle{fill:none;stroke-width:3;stroke-linecap:round;}
 .prob-n span{font-size:12px;color:var(--text3);}
 .prob-divider{border:none;border-top:1px dashed var(--bd);margin:1.8rem 0 1.5rem;}
 .hl-x{color:var(--pink);font-weight:700;}
+
+/* ── フィードバックバナー ── */
+.fb-ok{display:none;align-items:center;gap:12px;background:#e6faf3;border:2px solid #0d9478;border-radius:12px;padding:12px 16px;margin:8px 0 4px;animation:fbPop .3s ease;}
+.fb-ng{display:none;align-items:center;gap:12px;background:#fde8eb;border:2px solid #d93652;border-radius:12px;padding:12px 16px;margin:8px 0 4px;animation:fbPop .3s ease;}
+@keyframes fbPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+/* ── リセットボタン ── */
+.reset-btn{background:none;border:1.5px solid #d93652;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;color:#d93652;cursor:pointer;font-family:'Noto Sans JP',sans-serif;margin-left:auto;flex-shrink:0;transition:all .15s;white-space:nowrap;}
+.reset-btn:hover{background:#d93652;color:#fff;}
+.fb-icon{font-size:1.7rem;flex-shrink:0;}
+.fb-text{font-size:13px;font-weight:700;line-height:1.5;}
+.fb-ok .fb-text{color:#0d9478;}
+.fb-ng .fb-text{color:#d93652;}
+.fb-sub{font-size:11px;font-weight:400;display:block;margin-top:1px;opacity:.8;}
+/* ── 単元ナビ ── */
+.unit-nav{display:none;flex-direction:column;gap:10px;margin:1.8rem 0 0;padding-top:1.4rem;border-top:2px dashed #d6d2c8;}
+.unit-nav-row{display:flex;gap:8px;flex-wrap:wrap;}
+.unav-btn{flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;border:2px solid;font-family:'Noto Sans JP',sans-serif;transition:all .15s;text-align:center;}
+.unav-index{background:#fff;border-color:#d6d2c8;color:#58544c;}
+.unav-index:hover{border-color:#2055b0;color:#2055b0;background:#eaf0fb;}
+.unav-prev{background:#f0ede6;border-color:#bcb8ae;color:#58544c;}
+.unav-prev:hover{border-color:#0d9478;color:#0d9478;}
+.unav-next{background:#2055b0;border-color:#2055b0;color:#fff;}
+.unav-next:hover{background:#153a80;}
 </style>
 </head>
 <body>
@@ -221,6 +244,8 @@ circle{fill:none;stroke-width:3;stroke-linecap:round;}
       <button class="ch" onclick="ans('q1',2,2)"><span class="cnum">3</span>みかん6個・りんご4個</button>
       <button class="ch" onclick="ans('q1',3,2)"><span class="cnum">4</span>みかん8個・りんご2個</button>
     </div>
+    <div class="fb-ok" id="fb-ok-q1"><span class="fb-icon">🎉</span><span class="fb-text">正解！すばらしい！<span class="fb-sub">紙吹雪が舞っています ✨</span></span></div>
+    <div class="fb-ng" id="fb-ng-q1"><span class="fb-icon">😢</span><span class="fb-text">おしい！もう少し！<span class="fb-sub">💡 ヒントやステップ解説を見てみよう</span></span><button class="reset-btn" onclick="resetQ('q1')">🔄 もう一度</button></div>
     <div id="q1-res" style="display:none">
       <div class="point-box"><strong>解法のカギ</strong>みかん x 個とおき，60x + 150(10−x) = 960 を解く。−90x = −540 → x = 6。みかん6個・りんご4個。</div>
       <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
@@ -271,6 +296,8 @@ circle{fill:none;stroke-width:3;stroke-linecap:round;}
       <button class="ch" onclick="ans('q2',2,2)"><span class="cnum">3</span>A券10枚・B券4枚</button>
       <button class="ch" onclick="ans('q2',3,2)"><span class="cnum">4</span>A券12枚・B券2枚</button>
     </div>
+    <div class="fb-ok" id="fb-ok-q2"><span class="fb-icon">🎉</span><span class="fb-text">正解！すばらしい！<span class="fb-sub">紙吹雪が舞っています ✨</span></span></div>
+    <div class="fb-ng" id="fb-ng-q2"><span class="fb-icon">😢</span><span class="fb-text">おしい！もう少し！<span class="fb-sub">💡 ヒントやステップ解説を見てみよう</span></span><button class="reset-btn" onclick="resetQ('q2')">🔄 もう一度</button></div>
     <div id="q2-res" style="display:none">
       <div class="point-box"><strong>解法のカギ</strong>A券 x 枚とおき，200x + 300(14−x) = 3200 を解く。−100x = −1000 → x = 10。A券10枚・B券4枚。</div>
       <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
@@ -335,6 +362,8 @@ circle{fill:none;stroke-width:3;stroke-linecap:round;}
       <button class="ch" onclick="ans('q3',2,2)"><span class="cnum">3</span>パン10個・ジュース5個</button>
       <button class="ch" onclick="ans('q3',3,2)"><span class="cnum">4</span>パン12個・ジュース3個</button>
     </div>
+    <div class="fb-ok" id="fb-ok-q3"><span class="fb-icon">🎉</span><span class="fb-text">正解！すばらしい！<span class="fb-sub">紙吹雪が舞っています ✨</span></span></div>
+    <div class="fb-ng" id="fb-ng-q3"><span class="fb-icon">😢</span><span class="fb-text">おしい！もう少し！<span class="fb-sub">💡 ヒントやステップ解説を見てみよう</span></span><button class="reset-btn" onclick="resetQ('q3')">🔄 もう一度</button></div>
     <div id="q3-res" style="display:none">
       <div class="point-box"><strong>解法のカギ</strong>パン x 個とおき，130x + 90(15−x) = 1750 を解く。40x = 400 → x = 10。パン10個・ジュース5個。</div>
       <div class="abc-wrap"><div class="abc-lbl">理解度をマーク</div><div class="abc-row">
@@ -365,6 +394,13 @@ circle{fill:none;stroke-width:3;stroke-linecap:round;}
   </div>
 </div>
 
+
+  <div class="unit-nav-row"><a href="ME1.html" class="unav-btn unav-prev">← 個数と代金①</a><a href="ME2-0.html" class="unav-btn unav-next">次へ：速さ・時間・距離 →</a></div>
+</div>
+<div class="unit-nav" id="unit-nav" style="display:flex;">
+<div class="unit-nav-row"><a href="index_ME.html" class="unav-btn unav-index">📋 単元表に戻る</a></div>
+<div class="unit-nav-row"><a href="ME1.html" class="unav-btn unav-prev">← 個数と代金①</a><a href="ME2-0.html" class="unav-btn unav-next">速さ・時間・距離の基本 →</a></div>
+</div>
 </main>
 <script>
 const TMAX=180;
@@ -397,16 +433,26 @@ function startTimer(qid){
 }
 function stopTimer(qid){clearInterval(timers[qid]);timers[qid]=null;}
 function ans(qid,idx,correct){
-  if(answered[qid])return;answered[qid]=true;stopTimer(qid);
-  const n=qid.slice(1);const tw=document.getElementById('t'+n);if(tw)tw.style.display='none';
-  document.querySelectorAll('#ch-'+qid+' .ch').forEach((b,i)=>{
+  if(answered[qid])return;
+  answered[qid]=true;
+  stopTimer(qid);
+  var isOk=(idx===correct);
+  var n=qid.slice(1);
+  var tw=document.getElementById('t'+n);
+  if(tw)tw.style.display='none';
+  document.querySelectorAll('#ch-'+qid+' .ch').forEach(function(b,i){
     b.disabled=true;
     if(i===correct){b.className='ch ok';b.querySelector('.cnum').style.cssText='background:var(--teal);color:#fff';}
-    else if(i===idx&&i!==correct){b.className='ch ng';b.querySelector('.cnum').style.cssText='background:var(--pink);color:#fff';}
+    else if(i===idx&&!isOk){b.className='ch ng';b.querySelector('.cnum').style.cssText='background:var(--pink);color:#fff';}
   });
-  document.getElementById(qid+'-res').style.display='block';
-  const cn=document.getElementById('cn-'+qid);if(cn)cn.style.display='flex';
-  const kc=document.getElementById('kai-'+qid);if(kc){kc.style.display='block';setTimeout(()=>kc.scrollIntoView({behavior:'smooth',block:'start'}),100);}
+  var fbOk=document.getElementById('fb-ok-'+qid);
+  var fbNg=document.getElementById('fb-ng-'+qid);
+  if(isOk){ if(fbOk)fbOk.style.display='flex'; _launchConfetti(); }
+  else     { if(fbNg)fbNg.style.display='flex'; }
+  var res=document.getElementById(qid+'-res'); if(res)res.style.display='block';
+  var cn=document.getElementById('cn-'+qid);   if(cn)cn.style.display='flex';
+  var kc=document.getElementById('kai-'+qid);
+  if(kc){kc.style.display='block';setTimeout(function(){kc.scrollIntoView({behavior:'smooth',block:'start'});},120);}
   if(qid==='q1'||qid==='q2'){
     pracDone++;document.getElementById('pb-pr').style.width=(pracDone/2*100)+'%';
     document.getElementById('pb-pr-txt').textContent=pracDone+' / 2 完了';
@@ -417,7 +463,8 @@ function ans(qid,idx,correct){
     document.getElementById('pb-cf').style.width='100%';
     document.getElementById('pb-cf-txt').textContent='1 / 1 完了';
     document.getElementById('done-cf').style.display='flex';
-  }
+    var _un=document.getElementById('unit-nav');if(_un)_un.style.display='flex';
+}
 }
 function reveal(qid,total){
   const r=stepRev[qid];const el=document.getElementById(qid+'-s'+r);
@@ -431,6 +478,68 @@ function reveal(qid,total){
 function toggleHint(id){const b=document.getElementById(id);b.style.display=b.style.display==='block'?'none':'block';}
 function setMark(prefix,m){const base=prefix.slice(0,2);const kind=prefix.slice(2);['A','B','C'].forEach(x=>{const el=document.getElementById(base+'-'+kind+x);if(el)el.classList.toggle('on',x===m);});}
 startTimer('q0');
+
+
+function resetQ(qid){
+  // 状態リセット
+  delete answered[qid];
+  stopTimer(qid);
+  delete timers[qid];
+  // プログレス減算（演習）
+  var n=parseInt(qid.slice(1));
+  if(qid==='q1'||qid==='q2'){if(pracDone>0)pracDone--;document.getElementById('pb-pr').style.width=(pracDone/2*100)+'%';document.getElementById('pb-pr-txt').textContent=pracDone+' / 2 完了';document.getElementById('done-pr').style.display='none';}
+  if(qid==='q3'&&document.getElementById('pb-cf')){cfDone=0;document.getElementById('pb-cf').style.width='0%';document.getElementById('pb-cf-txt').textContent='0 / 1 完了';document.getElementById('done-cf').style.display='none';}
+  // バナー・解説を隠す
+  var fbOk=document.getElementById('fb-ok-'+qid);if(fbOk)fbOk.style.display='none';
+  var fbNg=document.getElementById('fb-ng-'+qid);if(fbNg)fbNg.style.display='none';
+  var res=document.getElementById(qid+'-res');if(res)res.style.display='none';
+  var cn=document.getElementById('cn-'+qid);if(cn)cn.style.display='none';
+  var kc=document.getElementById('kai-'+qid);if(kc)kc.style.display='none';
+  // タイマー表示を戻す
+  var tw=document.getElementById('t'+n);if(tw)tw.style.display='flex';
+  // 選択肢を全部リセット
+  document.querySelectorAll('#ch-'+qid+' .ch').forEach(function(b){
+    b.disabled=false;
+    b.className='ch';
+    var cn2=b.querySelector('.cnum');if(cn2)cn2.style.cssText='';
+  });
+  // STEPリセット
+  var steps=document.querySelectorAll('[id^="'+qid+'-s"]');steps.forEach(function(el){el.style.display='none';});
+  stepRev[qid]=0;
+  var rb=document.getElementById('rb-'+qid);if(rb){rb.style.display='';rb.textContent='STEP 1 を見る ▼';}
+  var fin=document.getElementById(qid+'-fin');if(fin)fin.style.display='none';
+  // タイマー再スタート
+  startTimer(qid);
+}
+function _launchConfetti(){
+  var cv=document.getElementById('_gamba_cf');
+  if(!cv){
+    cv=document.createElement('canvas');cv.id='_gamba_cf';
+    cv.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;';
+    document.body.appendChild(cv);
+  }
+  var ctx=cv.getContext('2d');
+  cv.width=window.innerWidth; cv.height=window.innerHeight;
+  var pts=[],run=true;
+  for(var i=0;i<200;i++) pts.push({
+    x:Math.random()*cv.width, y:-Math.random()*cv.height*0.5,
+    s:Math.random()*8+4, c:'hsl('+Math.floor(Math.random()*360)+',80%,60%)',
+    sp:Math.random()*4+2, r:Math.random()*Math.PI*2, rv:(Math.random()-.5)*.15
+  });
+  (function step(){
+    if(!run)return;
+    requestAnimationFrame(step);
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(function(p){
+      p.y+=p.sp; p.r+=p.rv;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+      ctx.restore();
+    });
+  })();
+  setTimeout(function(){run=false;ctx.clearRect(0,0,cv.width,cv.height);},3500);
+}
+
 </script>
 </body>
 </html>
